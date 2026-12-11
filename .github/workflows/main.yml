@@ -1,0 +1,52 @@
+name: Build PocketPhone
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Install Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build the plugin
+        run: |
+          pom=$(find . -name pom.xml -not -path "*/target/*" | head -n 1)
+          if [ -z "$pom" ]; then
+            echo "No plugin found: upload the PocketPhone folder to this repository first."
+            exit 1
+          fi
+          echo "Building $pom"
+          mvn -B package -f "$pom"
+
+      - name: Upload the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketPhone-jar
+          path: '**/target/PocketPhone-*.jar'
+          if-no-files-found: error
+
+      - name: Put the jar on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar=$(find . -path "*/target/PocketPhone-*.jar" | head -n 1)
+          version=$(basename "$jar" .jar)
+          version=${version#PocketPhone-}
+          if gh release view "v$version" > /dev/null 2>&1; then
+            gh release upload "v$version" "$jar" --clobber
+          else
+            gh release create "v$version" "$jar" --title "PocketPhone $version" --notes "Built automatically from the latest upload."
+          fi
