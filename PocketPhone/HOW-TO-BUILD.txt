@@ -1,0 +1,162 @@
+PocketPhone - how it works and how to build it on GitHub
+=========================================================
+
+Version 2.1.0. A Paper plugin for Minecraft 1.21.11, separate from MythicPowers.
+
+New in 2.1.0: real voice calls with the Simple Voice Chat plugin (see "Voice calls" below).
+New in 2.0.0: calls, a camera that takes real photos, sending photos, a Gallery, a Phone app with your
+recent calls, contact cards, wallpapers and a new home screen.
+
+Voice calls (Simple Voice Chat)
+-------------------------------
+PocketPhone works without it (calls are then a private text line in chat). For voice:
+1. The server: download Simple Voice Chat for Paper/Bukkit from https://modrinth.com/plugin/simple-voice-chat
+   (the version for your Minecraft version), put the .jar in the "plugins" folder next to PocketPhone and restart.
+   Voice chat needs its own UDP port, 24454 by default. On a hosting panel, add/allow that port (or set the
+   port your host gives you in plugins/voicechat/voicechat-server.properties). At home, forward UDP 24454.
+2. Every player who wants voice: install the Simple Voice Chat mod for Minecraft 1.21.11 (Fabric with
+   Fabric API, or NeoForge), from the same Modrinth page. In game, press V for the voice chat window
+   (microphone, push-to-talk, volume).
+3. That's it. When both players in a call have the mod, the call is a voice call: they hear each other
+   anywhere in the world, and people standing next to them can still hear them (like a real phone call).
+   Nobody else can join: the call is a hidden, locked voice group that disappears when the call ends, and
+   players go back to the voice group they were in before. If one of them doesn't have the mod, it's a
+   text call, and the phone tells them why.
+   The server console says "Simple Voice Chat found" when PocketPhone starts if everything is in place.
+   calls.voice in config.yml turns voice calls off (text calls only).
+
+What it does
+------------
+- Every player gets a phone. It always sits in hotbar slot 9 and can't be dropped, moved,
+  placed or lost when you die (an item that was in slot 9 moves into your inventory).
+- Press 9 (the keybind) to open the phone. You stay holding what you had; the phone screen opens.
+  Press 9 again to put it away. (Scrolling onto slot 9, clicking the phone in your inventory or /phone work too.)
+- The phone screen looks like a phone: a black frame, a status bar at the top (the time in your world,
+  signal, new texts) and a home button at the bottom. The home screen has 6 apps on your wallpaper:
+  * Phone: your recent calls (outgoing, incoming, missed, declined, how long they lasted). Click to call back.
+    It shows how many calls you missed.
+  * Messages: your conversations, newest first, with the last text and how many are unread.
+  * Contacts: everyone who is online. Click someone for their contact card: Text, Call, Send a photo, Block.
+  * Camera: takes a photo of what you're looking at (see below).
+  * Gallery: your photos. Click: print a copy. Right-click: send it to someone. Shift + right-click: delete it.
+  * Settings: ringtone (Bell, Pling, Chime, Xylophone, Flute, Retro, Crystal or Silent), wallpaper color
+    (15 colors), Do Not Disturb (nobody can text or call you) and your blocked players.
+  * In the middle: your call in progress, or a shortcut to reply to whoever texted you last.
+- Texting: pick someone and the phone closes. Your conversation with them shows in chat (photos too), and the
+  next thing you type in chat goes only to them as a text. You can also click a quick reply
+  ("On my way!", "Where are you?", "Help me!", "Wanna trade?", "gg"), [Send a photo], [Call] or [Cancel].
+- Getting a text: it shows in your chat with a [Reply] button, "New text from ..." shows above your hotbar,
+  your ringtone plays, and your phone glows and says how many new texts you have until you read them.
+- Calls: their phone rings with their ringtone, they see "Incoming call" on their screen, and they can Accept
+  or Decline (on the phone, press 9, or click the buttons in chat). Once they answer you're on a private line,
+  with a call timer above the hotbar, until one of you hangs up: a voice call if you both have Simple Voice
+  Chat (see above), otherwise everything the two of you type in chat goes only to each other.
+  If nobody answers in 30 seconds it's a missed call (with a [Call back] button).
+- Camera: open the Camera app, aim, then press 9 or left-click (sneak to close). A shutter sound, and about
+  1.5 seconds later you get a real 128x128 picture of what you were looking at, printed on a map: the
+  blocks, players and mobs, with light and shade, darker caves and nights, fog, sky, sun and moon.
+  Hold the photo to see it, hang it in an item frame, or send it. It goes into your Gallery too.
+- Sending photos: from the Gallery (right-click a photo), from a contact card, or [Send a photo] in a chat.
+  The photo shows in the chat with a [View] button and goes into their Gallery.
+- You can only text, call and send photos to players who are online. Conversations, calls and photos are
+  saved (plugins/PocketPhone/phones.yml, pictures in plugins/PocketPhone/photos as PNG files).
+- Admins: every text and call message is also written in the server console (texting.log-to-console).
+
+Commands
+--------
+/phone                      open your phone (same as pressing 9)
+/text <player> [message]    text someone who is online (without a message: open your chat with them)
+/reply [message]            answer the last person who texted you
+/call <player>              call someone who is online (voice if you both have Simple Voice Chat)
+/phone accept | decline     answer or decline a call
+/phone hangup               end a call
+/phone camera               open the camera
+/phone gallery              your photos
+/phone cancel               stop typing a text
+/phone help                 these commands
+/phone reload               reload config.yml (admins)
+Aliases: /sms for /text, /cellphone and /mobile for /phone.
+Permissions: pocketphone.use (everyone), pocketphone.admin (op).
+
+Settings (config.yml)
+---------------------
+The phone's hotbar slot (phone.slot, 9 by default), what item it looks like, texting (longest text, spam
+cooldown, quick replies...), calls (on/off, how long a phone rings), the camera (on/off, how far and how wide
+it sees, how fast photos are made, how many photos a Gallery keeps) and the default ringtone and wallpaper.
+Every setting has a comment. After changing something: /phone reload.
+Updating from 1.0.0: your config.yml keeps working (the new settings use their defaults). To see the new
+settings with their comments, delete plugins/PocketPhone/config.yml once and restart.
+
+How to build it (use a NEW repository, not the MythicPowers one)
+----------------------------------------------------------------
+The MythicPowers build builds every plugin in its repository, so keep PocketPhone in its own.
+1. On github.com click "+" (top right) > "New repository". Name it PocketPhone, click "Create repository".
+2. On the new repository's page click "uploading an existing file".
+3. Drag the whole "PocketPhone" folder (from Downloads) into the page, then click "Commit changes".
+4. Add the build file once (GitHub's upload usually skips the hidden .github folder):
+   "Add file" > "Create new file", name it  .github/workflows/main.yml
+   paste everything between the two lines below, and click "Commit changes".
+5. Open the "Actions" tab. A build starts by itself (1-2 minutes).
+   Green check: the jar (PocketPhone-2.1.0.jar) is on the repository's "Releases" page (on the right of the
+   repository's main page), or click the run > "Artifacts" > "PocketPhone-jar" > unzip.
+   Put the .jar in your server's "plugins" folder and restart.
+   Red X: open the failed step and send the error to Claude.
+
+To upload a new version later: "Add file" > "Upload files", drag the "PocketPhone" folder in again,
+"Commit changes". Files with the same name get replaced.
+
+Build file
+------------------------------------------------------------------------
+name: Build PocketPhone
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Install Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build the plugin
+        run: |
+          pom=$(find . -name pom.xml -not -path "*/target/*" | head -n 1)
+          if [ -z "$pom" ]; then
+            echo "No plugin found: upload the PocketPhone folder to this repository first."
+            exit 1
+          fi
+          echo "Building $pom"
+          mvn -B package -f "$pom"
+
+      - name: Upload the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketPhone-jar
+          path: '**/target/PocketPhone-*.jar'
+          if-no-files-found: error
+
+      - name: Put the jar on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar=$(find . -path "*/target/PocketPhone-*.jar" | head -n 1)
+          version=$(basename "$jar" .jar)
+          version=${version#PocketPhone-}
+          if gh release view "v$version" > /dev/null 2>&1; then
+            gh release upload "v$version" "$jar" --clobber
+          else
+            gh release create "v$version" "$jar" --title "PocketPhone $version" --notes "Built automatically from the latest upload."
+          fi
+------------------------------------------------------------------------

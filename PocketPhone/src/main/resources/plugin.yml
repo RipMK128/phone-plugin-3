@@ -1,0 +1,32 @@
+name: PocketPhone
+version: '2.1.0'
+main: com.pocketphone.PocketPhone
+api-version: '1.21'
+description: Everyone gets a phone. Press 9 to call (with voice), text, take photos and send them.
+authors: [PocketPhone]
+# Simple Voice Chat is optional: with it, calls are voice calls. Load after it so its service is ready.
+softdepend: [voicechat]
+
+commands:
+  phone:
+    description: Open your phone.
+    usage: /phone [help|camera|gallery|accept|decline|hangup|cancel|reload]
+    aliases: [cellphone, mobile]
+  text:
+    description: Text a player who is online.
+    usage: /text <player> [message]
+    aliases: [sms]
+  reply:
+    description: Reply to the last person who texted you.
+    usage: /reply [message]
+  call:
+    description: Call a player who is online.
+    usage: /call <player>
+
+permissions:
+  pocketphone.use:
+    description: Have a phone, open it, call, text and take photos.
+    default: true
+  pocketphone.admin:
+    description: Reload config.yml.
+    default: op

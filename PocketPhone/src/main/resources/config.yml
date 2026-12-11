@@ -1,0 +1,96 @@
+# =====================================================================
+#  PocketPhone: everyone gets a phone. Press 9 to open it, then call,
+#  text, take photos and send them to players who are online.
+# =====================================================================
+# After changing something, type /phone reload in game (or restart).
+# Each setting says its default in [brackets].
+
+# ---------------------------------------------------------------------
+# 1. The phone
+# ---------------------------------------------------------------------
+phone:
+  # The hotbar slot the phone always sits in, 1 to 9. Pressing that number key
+  # (or scrolling onto that slot) opens the phone, answers the call screen,
+  # or takes the photo when the camera is open. The phone can't be dropped,
+  # moved or lost when you die. [9]
+  slot: 9
+  # The item the phone looks like. [BLACK_STAINED_GLASS_PANE]
+  material: BLACK_STAINED_GLASS_PANE
+  # Only for servers with a resource pack that has a phone model. 0 = off. [0]
+  custom-model-data: 0
+
+# ---------------------------------------------------------------------
+# 2. Texting
+# ---------------------------------------------------------------------
+texting:
+  # The most letters one text can have. [200]
+  max-length: 200
+  # Seconds a player waits between two texts or photos (stops spam). [1]
+  cooldown: 1
+  # Seconds the phone waits for you to type your text in chat. [60]
+  typing-timeout: 60
+  # How many texts each conversation keeps. [50]
+  history: 50
+  # How many old texts show in chat when you open a conversation. [8]
+  shown-in-chat: 8
+  # Also write every text and call message in the server console, so admins can catch abuse. [true]
+  log-to-console: true
+  # Ready-made texts you can send with one click. [On my way!, Where are you?, Help me!, Wanna trade?, gg]
+  quick-replies:
+    - "On my way!"
+    - "Where are you?"
+    - "Help me!"
+    - "Wanna trade?"
+    - "gg"
+
+# ---------------------------------------------------------------------
+# 3. Calls
+# ---------------------------------------------------------------------
+# A call rings the other player's phone. Once they answer, the two of them are on a
+# private line until one of them hangs up: a voice line if they both have Simple Voice
+# Chat (see "voice" below), otherwise a text line (everything they type in chat goes
+# only to each other).
+calls:
+  # Players can call each other. [true]
+  enabled: true
+  # Seconds a phone rings before the call counts as missed, 5 to 120. [30]
+  ring-time: 30
+  # Voice calls with the Simple Voice Chat plugin (https://modrinth.com/plugin/simple-voice-chat).
+  # When the server has it and both players have the Simple Voice Chat mod, they talk with their
+  # microphones and hear each other anywhere in the world (people standing next to them still hear
+  # them too, like a real phone call). If one of them doesn't have the mod, it's a text call. [true]
+  voice: true
+
+# ---------------------------------------------------------------------
+# 4. Camera and photos
+# ---------------------------------------------------------------------
+# The Camera app takes a real picture of what you're looking at and prints it on a
+# map: hold it to see it, hang it in an item frame, or send it to someone.
+camera:
+  # Players can take and send photos. [true]
+  enabled: true
+  # How far a photo sees, in blocks, 8 to 256 (never further than the server's view distance). [64]
+  distance: 64
+  # How wide a photo sees, in degrees, 30 to 110. [70]
+  field-of-view: 70
+  # Rows of the picture worked out every tick (a photo has 128 rows). Lower = less lag,
+  # but a photo takes longer: 4 = about 1.6 seconds. 1 to 128. [4]
+  rows-per-tick: 4
+  # How many photos each player's Gallery keeps (the oldest drop off), 1 to 500. [36]
+  gallery-size: 36
+  # Seconds the camera stays open waiting for you to take the photo, 5 to 300. [30]
+  timeout: 30
+
+# ---------------------------------------------------------------------
+# 5. Notifications and looks
+# ---------------------------------------------------------------------
+notifications:
+  # The ringtone new players start with (each player can change theirs in the phone's Settings):
+  # BELL, PLING, CHIME, XYLOPHONE, FLUTE, RETRO, CRYSTAL or SILENT. [BELL]
+  default-ringtone: BELL
+  # The wallpaper color new players start with (each player can change theirs in Settings):
+  # LIGHT_BLUE, CYAN, BLUE, PURPLE, MAGENTA, PINK, RED, ORANGE, YELLOW, LIME, GREEN,
+  # WHITE, LIGHT_GRAY, GRAY or BROWN. [LIGHT_BLUE]
+  default-wallpaper: LIGHT_BLUE
+  # Show "New text from ..." above the hotbar. [true]
+  action-bar: true
